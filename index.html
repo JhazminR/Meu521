@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#181324" name="theme-color" />
+    <title>MEU 521</title>
+    <link href="styles.css" rel="stylesheet" />
+    <link href="savers.css" rel="stylesheet" />
+    <link href="manifest.json" rel="manifest" />
+    <link href="icons/icon-192.png" rel="apple-touch-icon" />
+</head>
+
+<body>
+    <header><a class="brand" data-go="inicio" href="#inicio">MEU <b>521</b> ♡</a><span class="tag" id="mode">Nuestro
+            espacio</span><button class="ghost" hidden="" id="logout">Salir</button></header>
+    <main>
+        <section class="panel login" id="login">
+            <p class="eyebrow">PRIVATE CONNECTION • 521</p>
+            <h1>Hola, hermosa sonrisa.</h1>
+            <p>Un pedacito de nuestros días, incluso a distancia.</p>
+            <form hidden="" id="loginForm"><label>Correo<input autocomplete="username" name="email" required=""
+                        type="email" /></label><label>Contraseña<input autocomplete="current-password" name="password"
+                        required="" type="password" /></label><button>Entrar ♡</button></form><button hidden=""
+                id="demo">Explorar demostración</button>
+            <p class="muted" id="loginInfo" role="status"></p>
+        </section>
+        <div hidden="" id="app">
+            <div class="mobile-nav"><button aria-controls="mainNav" aria-expanded="false" class="ghost" id="menuToggle"
+                    type="button">☰ Secciones</button><span id="currentView">Inicio</span></div>
+            <nav aria-label="Secciones de MEU 521" id="mainNav">
+                <div class="nav-group">
+                    <p>Nuestro espacio</p><button data-view="inicio" type="button"><span
+                            aria-hidden="true">⌂</span>Inicio</button><button data-view="diario" type="button"><span
+                            aria-hidden="true">▤</span>Diario</button><button data-view="buzon" type="button"><span
+                            aria-hidden="true">✉</span>Buzón</button><button data-view="estrellas" type="button"><span
+                            aria-hidden="true">✧</span>Cielo 521</button>
+                </div>
+                <div class="nav-group">
+                    <p>Crecer juntos</p><button data-view="versiculo" type="button"><span
+                            aria-hidden="true">✦</span>Versículo diario</button><button data-view="lectura"
+                        type="button"><span aria-hidden="true">▣</span>Lectura bíblica</button><button
+                        data-view="portugues" type="button"><span aria-hidden="true">◎</span>Português</button>
+                </div>
+                <div class="nav-group">
+                    <p>Organización</p><button data-view="ahorros" type="button"><span
+                            aria-hidden="true">◈</span>Ahorros</button><button data-view="proyecto" type="button"><span
+                            aria-hidden="true">⌘</span>Proyecto</button><button data-view="recordatorios"
+                        type="button"><span aria-hidden="true">◷</span>Recordatorios</button><button data-view="avisos"
+                        type="button"><span aria-hidden="true">◉</span>Avisos</button><button data-view="configuracion"
+                        type="button"><span aria-hidden="true">⚙</span>Configuración</button>
+                </div>
+                <div class="nav-group">
+                    <p>Sorpresas</p><button data-view="calendario" type="button"><span
+                            aria-hidden="true">▦</span>Fechas</button><button data-view="sorpresas" type="button"><span
+                            aria-hidden="true">◇</span>Sorpresas</button><button data-view="misiones"
+                        type="button"><span aria-hidden="true">▷</span>Misiones</button><button data-view="capsula"
+                        type="button"><span aria-hidden="true">□</span>Cápsula</button>
+                </div>
+            </nav>
+            <div class="workspace">
+                <p id="status" role="status"></p>
+                <section class="view" id="inicio">
+                    <div class="hero">
+                        <div>
+                            <p class="eyebrow">CONNECTION ESTABLISHED · 521</p>
+                            <h1 id="greeting">Hola, amado.</h1>
+                            <p>Un pedacito de nuestros días, incluso a distancia.</p><button data-go="diario">Ver
+                                nuestro diario →</button>
+                        </div><canvas aria-label="Corazón de partículas luminosas que late" height="320" id="heart"
+                            width="460"></canvas><small>Inspirado en el corazón que me programaste.</small>
+                    </div>
+                    <div class="panel countdown">
+                        <p class="eyebrow" id="countLabel">FALTAN PARA VOLVER A VERNOS</p>
+                        <div class="digits">
+                            <div><strong id="days">82</strong><span>días</span></div>
+                            <div><strong id="hours">00</strong><span>horas</span></div>
+                            <div><strong id="minutes">00</strong><span>minutos</span></div>
+                        </div>
+                        <p class="muted" id="tripText"></p><progress id="progress" max="82" value="0"></progress>
+                        <p class="muted">28 DIC 2026 — 20 MAR 2027 · Perú</p>
+                    </div>
+                    <div class="panel heartbeat-panel">
+                        <p class="eyebrow">HEARTBEAT 521</p>
+                        <h2>Estoy pensando en ti</h2>
+                        <p>Un pequeño latido, incluso a kilómetros.</p><button aria-label="Enviar un latido a tu 521"
+                            id="heartbeatBtn" type="button">♥</button>
+                        <p class="muted" id="heartbeatStatus" role="status"></p>
+                    </div>
+                    <div class="panel" id="todayHome"></div>
+                    <div class="home-links">
+                        <p class="eyebrow">NUESTROS ESPACIOS</p>
+                        <div class="shortcut-grid"><button data-go="diario"><strong>▤ Diario</strong><small>Nuestros
+                                    recuerdos</small></button><button data-go="buzon"><strong>✉
+                                    Buzón</strong><small>Mensajes y audios</small></button><button
+                                data-go="portugues"><strong>◎ Português</strong><small>Practicar
+                                    juntos</small></button><button data-go="ahorros"><strong>◈ TWO
+                                    SAVERS</strong><small>Nuestros objetivos de ahorro</small></button><button
+                                data-go="proyecto"><strong>⌘ Proyecto</strong><small>Avances del
+                                    sistema</small></button></div>
+                    </div>
+                </section>
+                <section class="view" hidden="" id="diario">
+                    <h1>Nuestro diario</h1>
+                    <p>Fotos, audios, videos, reflexiones y momentos de ambos.</p>
+                    <details class="composer">
+                        <summary><span>Nueva publicación</span><span aria-hidden="true" class="plus">+</span></summary>
+                        <form class="panel" id="postForm">
+                            <h2 id="postHeading">Nueva publicación</h2><label>Título<input maxlength="100" name="title"
+                                    placeholder="Hoy algo me recordó a ti..."
+                                    required="" /></label><label>Mensaje<textarea maxlength="4000" name="body"
+                                    placeholder="Incluye lo que quieras contar, también sobre tu fe."
+                                    rows="4"></textarea></label>
+                            <div class="attachments"></div>
+                            <div class="actions"><button>Publicar / guardar ♡</button><button class="ghost cancelEdit"
+                                    hidden="" type="button">Cancelar edición</button></div>
+                        </form>
+                    </details>
+                    <div class="feed" id="posts"></div>
+                </section>
+                <section class="view" hidden="" id="buzon">
+                    <h1>Buzón 521</h1>
+                    <p>Deja un audio, fotos, un video o un mensaje.</p>
+                    <details class="composer">
+                        <summary><span>Nuevo mensaje</span><span aria-hidden="true" class="plus">+</span></summary>
+                        <form class="panel" id="messageForm"><label>Tu mensaje<textarea maxlength="4000" name="body"
+                                    placeholder="Hoy quería decirte que..." rows="4"></textarea></label>
+                            <div class="attachments"></div>
+                            <div class="actions"><button>Enviar / guardar ♡</button><button class="ghost cancelEdit"
+                                    hidden="" type="button">Cancelar edición</button></div>
+                        </form>
+                    </details>
+                    <div class="feed" id="messages"></div>
+                </section>
+                <section class="view" hidden="" id="versiculo">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Versículo diario</p>
+                        <h1>Versículo diario</h1>
+                        <p>Un momento para reflexionar, cada día.</p>
+                    </div>
+                    <div class="panel" id="daily"></div>
+                </section>
+                <section class="view" hidden="" id="lectura">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Lectura bíblica</p>
+                        <h1>Lectura bíblica</h1>
+                        <p>Cada uno avanza a su propio ritmo.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Lectura bíblica de ambos</h2>
+                        <p>Guarden el último capítulo terminado, a su propio ritmo.</p>
+                        <form id="readingForm"><label>Libro<select id="book" name="book"></select></label><label>Último
+                                capítulo terminado (0 = por comenzar)<input id="chapter" min="0" name="chapter"
+                                    required="" type="number" /></label><button>Guardar mi avance</button></form>
+                        <div id="readingRows"></div>
+                    </div>
+                </section>
+                <section class="view" hidden="" id="portugues">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Português com você</p>
+                        <h1>Português com você</h1>
+                        <p>Una frase nueva cada día para aprender juntos.</p>
+                    </div>
+                    <div class="panel" id="portuguese"></div>
+                </section>
+                <section class="view" hidden="" id="ahorros">
+                    <div id="saversRoot"></div>
+                </section>
+                <section class="view" hidden="" id="proyecto">
+                    <h1>Commit 521</h1>
+                    <p>Avances, pendientes y fechas de entrega de nuestro sistema.</p>
+                    <div id="taskWorkspace">
+                        <details class="composer">
+                            <summary><span>Agregar pendiente</span><span aria-hidden="true" class="plus">+</span>
+                            </summary>
+                            <form class="panel" id="taskForm"><label>Tarea o recordatorio<input maxlength="140"
+                                        name="title" required="" /></label><label>Notas<textarea maxlength="1000"
+                                        name="body" rows="2"></textarea></label><label>Fecha límite<input
+                                        min="2026-12-28" name="due" type="date" /></label><label>Visibilidad<select
+                                        name="scope">
+                                        <option value="shared">Compartido</option>
+                                        <option value="private">Solo para mí</option>
+                                    </select></label><label hidden="">Tipo<select name="kind">
+                                        <option value="system">Proyecto de sistemas</option>
+                                        <option value="reminder">Recordatorio</option>
+                                    </select></label>
+                                <div class="actions"><button>Guardar tarea</button><button class="ghost" hidden=""
+                                        id="taskCancel" type="button">Cancelar</button></div>
+                            </form>
+                        </details>
+                        <div class="feed" id="tasks"></div>
+                    </div>
+                </section>
+                <section class="view" hidden="" id="recordatorios">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Recordatorios</p>
+                        <h1>Recordatorios</h1>
+                        <p>Pendientes personales o compartidos, sin mezclarlos con el sistema.</p>
+                    </div>
+                </section>
+                <section class="view" hidden="" id="calendario">
+                    <h1>Nuestras fechas</h1>
+                    <p>Las fechas importantes de nuestro viaje, desde el 28 de diciembre.</p>
+                    <div class="feed" id="events"></div>
+                </section>
+                <section class="view" hidden="" id="sorpresas">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Sorpresas</p>
+                        <h1>Sorpresas</h1>
+                        <p>Prepara un mensaje para una fecha especial.</p>
+                    </div>
+                    <details class="composer">
+                        <summary><span>Programar sorpresa</span><span aria-hidden="true" class="plus">+</span></summary>
+                        <form class="panel" id="surpriseForm">
+                            <h2>Programar sorpresa</h2><label>Fecha de apertura (medianoche Perú)<input min="2026-12-28"
+                                    name="date" required="" type="date" /></label><label>Título público<input
+                                    maxlength="100" name="title" required="" /></label><label>Mensaje secreto<textarea
+                                    maxlength="4000" name="body" required=""></textarea></label><button>Sellar
+                                sorpresa</button>
+                        </form>
+                    </details>
+                    <div class="feed" id="surprises"></div>
+                </section>
+                <section class="view" hidden="" id="misiones">
+                    <h1>Misiones 521</h1>
+                    <div class="feed" id="missionList"></div>
+                </section>
+                <section class="view" hidden="" id="capsula">
+                    <h1>Cápsula del tiempo</h1>
+                    <p>Lo que ambos escriban aquí permanecerá sellado hasta el 20 de marzo de 2027 (hora de Perú).</p>
+                    <details class="composer">
+                        <summary><span>Escribir mensaje sellado</span><span aria-hidden="true" class="plus">+</span>
+                        </summary>
+                        <form class="panel" id="capsuleForm"><label>Título público<input maxlength="100" name="title"
+                                    required="" /></label><label>Mensaje secreto<textarea maxlength="4000" name="body"
+                                    required="" rows="5"></textarea></label><button>Sellar hasta el reencuentro</button>
+                        </form>
+                    </details>
+                    <div class="feed" id="capsules"></div>
+                </section>
+                <section class="view" hidden="" id="estrellas">
+                    <h1>Nuestro cielo 521</h1>
+                    <p>Una estrella por cada fecha del viaje. Rosa: uno publicó. Dorada: ambos dejaron un recuerdo. Toca
+                        una estrella para recordar ese día.</p>
+                    <div class="sky panel" id="sky"></div>
+                    <div class="panel" id="starDetail">Elige una estrella.</div><button data-go="diario">Volver al
+                        diario</button>
+                </section>
+                <section class="view" hidden="" id="avisos">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Avisos</p>
+                        <h1>Avisos</h1>
+                        <p>Tus novedades, latidos y misiones completadas.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Novedades y recordatorios</h2><button class="ghost" id="refreshAll"
+                            type="button">Actualizar</button>
+                        <div id="notices"></div>
+                        <h3>Historial de notificaciones</h3>
+                        <div class="muted" id="heartbeatHistory"></div>
+                    </div>
+                </section>
+                <section class="view" hidden="" id="configuracion">
+                    <div class="page-heading">
+                        <p class="eyebrow">MEU 521 / Configuración</p>
+                        <h1>Configuración</h1>
+                        <p>Personaliza tu espacio y tus notificaciones.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Notificaciones push</h2>
+                        <p>Recibe avisos aunque cierres la página. Los eventos espontáneos usan envío inmediato; los
+                            recordatorios se revisan cada dos minutos.</p>
+                        <div class="push-actions"><button id="notify" type="button">Activar en este
+                                dispositivo</button><button class="ghost" id="disablePush" type="button">Desactivar
+                                aquí</button><button class="ghost" hidden="" id="installApp" type="button">Instalar MEU
+                                521</button></div>
+                        <p class="muted" id="pushStatus" role="status"></p><small>En iPhone: Safari → Compartir → Añadir
+                            a pantalla de inicio. Abre desde el icono. No se muestra contenido privado en los
+                            avisos.</small>
+                    </div>
+                    <div class="panel">
+                        <h2>Preferencias de tu cuenta</h2>
+                        <form id="prefsForm"><label class="push-check"><input name="diary" type="checkbox" />Recuerdos
+                                del diario</label><label class="push-check"><input name="message"
+                                    type="checkbox" />Mensajes y audios del buzón</label><label
+                                class="push-check"><input name="reaction" type="checkbox" />Reacciones</label><label
+                                class="push-check"><input name="task" type="checkbox" />Tareas y
+                                recordatorios</label><label class="push-check"><input name="surprise"
+                                    type="checkbox" />Sorpresas y misiones</label><label class="push-check"><input
+                                    name="verse" type="checkbox" />Versículo diario</label><label
+                                class="push-check"><input name="portuguese" type="checkbox" />Frase en
+                                portugués</label><label class="push-check"><input name="heartbeat"
+                                    type="checkbox" />Latidos de mi 521</label><label class="push-check"><input
+                                    name="mission" type="checkbox" />Misiones completadas</label><label
+                                class="push-check"><input name="quiet" type="checkbox" />No molestar 23:00–07:00 (hora
+                                de Perú)</label><button>Guardar preferencias</button></form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer>Hecho con cariño y unas cuantas líneas de código. ♡</footer>
+    <script src="app.js" type="module"></script>
+    <dialog aria-labelledby="feedbackTitle" class="meu-dialog" id="feedbackDialog">
+        <div class="dialog-symbol" id="feedbackIcon">♡</div>
+        <h2 id="feedbackTitle">Listo</h2>
+        <p id="feedbackText"></p>
+        <form method="dialog"><button>Entendido</button></form>
+    </dialog>
+    <dialog aria-labelledby="permissionTitle" class="meu-dialog" id="permissionDialog">
+        <div class="dialog-symbol">♧</div>
+        <h2 id="permissionTitle">Sigamos conectados ♡</h2>
+        <p>Recibe recuerdos, mensajes, latidos y sorpresas aunque no estés aquí.</p>
+        <p class="muted" id="permissionHelp"></p><button id="permissionAllow" type="button">Activar notificaciones
+            ♡</button><button class="ghost" id="permissionLater" type="button">Quizás más tarde</button>
+    </dialog>
+</body>
+
+</html>
